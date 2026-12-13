@@ -21,11 +21,13 @@ HTML files: when you change one, change it in all five.
 
 - **New PC membership / review:** copy a `<li>…</li>` line in `service.html`.
 - **New project:** copy an `<article class="project">…</article>` block in `projects.html`.
-- **New academic year:** copy a `<section class="year">…</section>` block in `teaching.html`.
+- **New academic year:** copy a `<section class="year-row">…</section>` block in `teaching.html`.
 - **Publications:** the list is loaded by the BibBase `<script>` in `publications.html`
   from the `.bib` file on bibbase.org. Update the `.bib` on BibBase and the site follows:
   nothing to change or push here.
-- **Theme color:** change `--accent` in `assets/css/style.css`.
+- **Colors:** change the variables at the top of `assets/css/style.css`.
+- **After editing the CSS:** raise the version in `style.css?v=…` in all five HTML files
+  (e.g. `v=2` → `v=3`), otherwise browsers keep showing the old cached style.
 
 ## Local preview
 

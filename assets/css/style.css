@@ -1,19 +1,25 @@
 /* ==========================================================================
-   Flavia Monti — personal website
-   Colors and font follow the previous Google Sites theme (maroon + Lato).
+   Flavia Monti: personal website
+   Palette: https://colorhunt.co/palette/3300728c0dceec5f0af3b33e
+   deep purple #330072 · violet #8C0DCE · orange #EC5F0A · gold #F3B33E
+   Pill-shaped buttons; Lato font.
    ========================================================================== */
 
 :root {
-  --accent: #7c0b0b;
-  --accent-dark: #5e0808;
-  --accent-soft: #f8efef;
-  --text: #212121;
-  --muted: #5f5f5f;
-  --border: #e7e2e1;
+  --primary: #330072;
+  --primary-dark: #22004d;
+  --accent: #8c0dce;
+  --accent-soft: #f4ecfb;
+  --orange: #ec5f0a;
+  --gold: #f3b33e;
+  --gold-soft: #fdf3dd;
+  --text: #1f1a2b;
+  --muted: #5f5a6b;
+  --border: #e6e0ee;
   --bg: #ffffff;
-  --bg-alt: #faf8f7;
-  --footer: #171516;
-  --radius: 10px;
+  --bg-alt: #faf7fd;
+  --footer: #22004d;
+  --radius: 12px;
   --max: 960px;
 }
 
@@ -58,8 +64,50 @@ a {
 }
 
 a:hover {
-  color: var(--accent-dark);
+  color: var(--primary);
   text-decoration-thickness: 2px;
+}
+
+/* ---------- Buttons (pill shape) ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-ghost {
+  border-color: var(--border);
+  background: #fff;
+  color: var(--primary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
 }
 
 a:focus-visible {
@@ -81,9 +129,9 @@ a:focus-visible {
   z-index: 100;
   padding: 8px 14px;
   background: #fff;
-  color: var(--accent);
+  color: var(--primary);
   font-weight: 700;
-  border-radius: 6px;
+  border-radius: 999px;
 }
 
 .skip-link:focus {
@@ -96,7 +144,7 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--accent);
+  background: var(--primary);
   color: #fff;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
@@ -130,8 +178,8 @@ a:focus-visible {
 }
 
 .site-nav a {
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
   color: rgba(255, 255, 255, 0.86);
   font-size: 0.95rem;
   font-weight: 700;
@@ -144,8 +192,8 @@ a:focus-visible {
 }
 
 .site-nav a[aria-current="page"] {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.2);
+  color: var(--primary);
+  background: #fff;
 }
 
 .site-header a:focus-visible {
@@ -158,6 +206,11 @@ h1,
 h2,
 h3 {
   line-height: 1.25;
+}
+
+h1,
+h2 {
+  color: var(--primary);
 }
 
 h2 {
@@ -173,7 +226,7 @@ h2::after {
   height: 3px;
   margin-top: 8px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--orange);
 }
 
 h3 {
@@ -235,7 +288,7 @@ h3 {
 
 .role {
   margin: 0 0 4px;
-  color: var(--accent);
+  color: var(--orange);
   font-size: 1.2rem;
   font-weight: 700;
 }
@@ -254,17 +307,19 @@ h3 {
   list-style: none;
 }
 
+/* Hero links: pill buttons. The first one (Email) is solid, the others outlined. */
 .pill-links a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 9px 18px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: #fff;
-  color: var(--text);
+  color: var(--primary);
   font-size: 0.9rem;
   font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
@@ -272,12 +327,29 @@ h3 {
 .pill-links a i {
   color: var(--accent);
   font-size: 1.05em;
+  transition: color 0.15s;
 }
 
 .pill-links a:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.pill-links li:first-child a {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.pill-links li:first-child a:hover {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-dark);
+  background: var(--accent);
+}
+
+.pill-links li:first-child a i,
+.pill-links a:hover i {
+  color: #fff;
 }
 
 /* ---------- Callout and contact cards ---------- */
@@ -285,9 +357,17 @@ h3 {
 .callout {
   margin: 0;
   padding: 16px 20px;
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--gold);
   border-radius: 0 var(--radius) var(--radius) 0;
-  background: var(--accent-soft);
+  background: var(--gold-soft);
+}
+
+.callout p {
+  margin: 0;
+}
+
+.callout .btn {
+  margin-top: 14px;
 }
 
 .card-grid {
@@ -354,16 +434,16 @@ h3 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--orange);
 }
 
 .tag {
   display: inline-block;
   margin-left: 4px;
-  padding: 1px 8px;
-  border-radius: 4px;
+  padding: 1px 10px;
+  border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--primary);
   font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
@@ -406,6 +486,7 @@ h3 {
 
 .project h3 {
   margin: 0 0 8px;
+  color: var(--primary);
   font-size: 1.2rem;
 }
 
@@ -443,7 +524,7 @@ h3 {
 
 /* ---------- Teaching ---------- */
 
-.year {
+.year-row {
   display: grid;
   grid-template-columns: 130px 1fr;
   gap: 24px;
@@ -451,17 +532,17 @@ h3 {
   border-top: 1px solid var(--border);
 }
 
-.callout + .year {
+.callout + .year-row {
   margin-top: 32px;
 }
 
-.year h2 {
+.year-row h2 {
   margin: 0;
-  color: var(--accent);
+  color: var(--primary);
   font-size: 1.1rem;
 }
 
-.year h2::after {
+.year-row h2::after {
   display: none;
 }
 
@@ -489,10 +570,10 @@ h3 {
 .badge {
   display: inline-block;
   margin-right: 6px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--primary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -519,10 +600,10 @@ h3 {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px;
+  padding: 8px 20px 8px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
+  border-radius: 999px;
+  color: var(--primary);
   line-height: 1.3;
   text-decoration: none;
   transition: border-color 0.15s, background 0.15s;
@@ -549,9 +630,9 @@ h3 {
 }
 
 .profile-card:hover {
-  border-color: var(--accent);
+  border-color: var(--primary);
   background: var(--accent-soft);
-  color: var(--text);
+  color: var(--primary);
 }
 
 /* ---------- Publications list (generated by BibBase) ---------- */
@@ -564,10 +645,10 @@ h3 {
 #bibbase .bibbase_group {
   margin: 32px 0 4px;
   padding: 0 0 6px;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--orange);
   border-radius: 0;
   background: none;
-  color: var(--accent);
+  color: var(--primary);
   font-size: 1.3rem;
   font-style: normal;
   font-weight: 900;
@@ -770,7 +851,7 @@ h3 {
     gap: 24px;
   }
 
-  .year {
+  .year-row {
     grid-template-columns: 1fr;
     gap: 10px;
   }
