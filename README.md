@@ -13,6 +13,9 @@ Static site (HTML + CSS, no build step) published with GitHub Pages.
 | `teaching.html` | Courses by academic year |
 | `assets/css/style.css` | All styles (colors are the variables at the top) |
 | `assets/img/` | Profile photo and favicon |
+| `sitemap.xml` | List of pages for search engines (Google Search Console) |
+| `robots.txt` | Tells crawlers they can index everything and where the sitemap is |
+| `google72cf8fc006ac4bc7.html` | Google Search Console ownership check: do not edit or delete it |
 
 The header (menu) and footer (social icons) are repeated in each of the five
 HTML files: when you change one, change it in all five.
@@ -26,6 +29,8 @@ HTML files: when you change one, change it in all five.
   from the `.bib` file on bibbase.org. Update the `.bib` on BibBase and the site follows:
   nothing to change or push here.
 - **Colors:** change the variables at the top of `assets/css/style.css`.
+- **New page:** add its URL to `sitemap.xml`. After a big content update you can
+  also change the `<lastmod>` date of the pages you edited (format `YYYY-MM-DD`).
 - **After editing the CSS:** raise the version in `style.css?v=…` in all five HTML files
   (e.g. `v=2` → `v=3`), otherwise browsers keep showing the old cached style.
 
